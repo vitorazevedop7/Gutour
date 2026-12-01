@@ -44,7 +44,7 @@ A GUTOUR oferece roteiros de moto pela Europa com grupos de até 8 pilotos, tend
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Server Components, SSG) |
 | UI | React 19, [Tailwind CSS 4](https://tailwindcss.com), [Lucide](https://lucide.dev) |
 | Linguagem | TypeScript (modo `strict`) |
-| Qualidade | ESLint (`eslint-config-next`), GitHub Actions |
+| Qualidade | ESLint (`eslint-config-next`), [Playwright](https://playwright.dev) (e2e), GitHub Actions |
 | Infra | Vercel (hospedagem + Analytics) |
 
 ## Arquitetura
@@ -84,6 +84,16 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
+### Testes end-to-end
+
+Os testes em [`e2e/`](src/frontend/e2e) rodam com Playwright contra o build de produção, em viewport desktop e mobile. Eles cobrem a home (hero, altura do header, cards e links de WhatsApp), a navegação até cada viagem do catálogo, as âncoras de roteiro, a página 404, o `sitemap.xml` e o `robots.txt`. Os casos de viagem são gerados a partir de `data/trips.ts`, então uma viagem nova já entra nos testes automaticamente.
+
+```bash
+npx playwright install chromium   # apenas na primeira vez
+npm run build
+npm run test:e2e
+```
+
 ### Scripts
 
 | Comando | Descrição |
@@ -93,6 +103,7 @@ Acesse [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Serve o build de produção |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Verificação de tipos do TypeScript |
+| `npm run test:e2e` | Testes end-to-end com Playwright (rode `npm run build` antes) |
 
 ## Como adicionar uma viagem
 
@@ -102,7 +113,7 @@ Acesse [http://localhost:3000](http://localhost:3000).
 
 ## Deploy
 
-O deploy é feito na [Vercel](https://vercel.com) com **Root Directory** apontando para `src/frontend`. Cada push na `main` passa pelo workflow de CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), que roda lint, typecheck e build.
+O deploy é feito na [Vercel](https://vercel.com) com **Root Directory** apontando para `src/frontend`. Cada push na `main` passa pelo workflow de CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), que roda lint, typecheck, build e os testes end-to-end.
 
 ## Autor
 
