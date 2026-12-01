@@ -1,0 +1,10 @@
+# Normaliza finais de linha para LF no repositório, independente do sistema operacional.
+* text=auto eol=lf
+
+# Binários
+*.png binary
+*.jpg binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.mov binary
