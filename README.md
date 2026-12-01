@@ -10,6 +10,7 @@
   </p>
 
   <p>
+    <a href="https://github.com/vitorazevedop7/Gutour/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/vitorazevedop7/Gutour/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
     <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs" />
     <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" />
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
