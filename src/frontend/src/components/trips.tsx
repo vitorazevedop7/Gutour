@@ -1,62 +1,20 @@
 import { TripCard } from "@/components/trip-card"
-
-const trips = [
-  {
-    id: 7,
-    title: "RedBull Erzbergrodeo",
-    location: "Áustria",
-    countryFlag: "🇦🇹",
-    date: "Junho 2026",
-    image: "/images/2.jpg",
-    featured: true,
-    href: "/viagens/austria",
-  },
-  {
-    id: 2,
-    title: "RedBull Romaniacs",
-    location: "Romênia",
-    countryFlag: "🇷🇴",
-    date: "Julho 2026",
-    image: "/images/4.jpg",
-    featured: true,
-    href: "/viagens/romania",
-  },
-  {
-    id: 3,
-    title: "MotoGP Spielberg",
-    location: "Áustria",
-    countryFlag: "🇦🇹",
-    date: "Setembro 2026",
-    image: "/images/5.jpg",
-    featured: true,
-    href: "/viagens/spielberg",
-  },
-  {
-    id: 4,
-    title: "MXoN Ernée",
-    location: "França",
-    countryFlag: "🇫🇷",
-    date: "Setembro 2026",
-    image: "/images/6.jpg",
-    featured: true,
-    href: "/viagens/ernee",
-  },
-]
+import { trips } from "@/data/trips"
 
 export function Trips() {
   return (
-    <section id="trips" className="py-24 bg-background">
+    <section id="trips" className="bg-background py-24">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Nossas Viagens 2026</h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            {"Rotas cuidadosamente planejadas pelos cenários mais espetaculares da Europa"}
+        <div className="mb-16 text-center">
+          <h2 className="mb-4 text-4xl font-bold text-foreground md:text-5xl">Nossas Viagens 2026</h2>
+          <p className="mx-auto max-w-xl text-lg text-muted-foreground">
+            Rotas cuidadosamente planejadas pelos cenários mais espetaculares da Europa
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2">
           {trips.map((trip) => (
-            <TripCard key={trip.id} trip={trip} />
+            <TripCard key={trip.slug} trip={trip} />
           ))}
         </div>
       </div>
