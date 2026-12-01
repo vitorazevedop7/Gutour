@@ -1,56 +1,41 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+
+const POSTER = "/images/hero-poster.png"
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  // Se o navegador bloquear o autoplay (ex.: modo economia de energia no iOS),
+  // o vídeo é removido e apenas o poster estático é exibido.
   const [canAutoplay, setCanAutoplay] = useState(true)
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
 
-    const onPlay = () => setIsVideoPlaying(true)
-    const onPause = () => setIsVideoPlaying(false)
-
-    video.addEventListener("playing", onPlay)
-    video.addEventListener("pause", onPause)
-    video.addEventListener("ended", onPause)
-
-    // iOS gosta de muted/playsInline setados via JS também
-    video.muted = true
-    ;(video as any).playsInline = true
-
-    video.play()
-      .then(() => setCanAutoplay(true))
-      .catch(() => {
-        setCanAutoplay(false)   // <- não mostrar o <video>
-        setIsVideoPlaying(false)
-      })
-
-    return () => {
-      video.removeEventListener("playing", onPlay)
-      video.removeEventListener("pause", onPause)
-      video.removeEventListener("ended", onPause)
+    // Respeita usuários que pediram menos animação no sistema operacional.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause()
+      return
     }
+
+    // Alguns navegadores móveis só liberam o autoplay se estes atributos forem definidos via JS.
+    video.muted = true
+    video.playsInline = true
+    video.play().catch(() => setCanAutoplay(false))
   }, [])
 
-  const scrollToTrips = () => {
-    document.querySelector("#trips")?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center">
-      {/* Poster base */}
+    <section className="relative flex min-h-svh items-center justify-center overflow-hidden">
       <div
+        aria-hidden
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/images/hero-poster.png)" }}
+        style={{ backgroundImage: `url(${POSTER})` }}
       />
 
-      {/* Só renderiza vídeo se autoplay funcionar */}
       {canAutoplay && (
         <video
           ref={videoRef}
@@ -59,37 +44,29 @@ export function Hero() {
           muted
           playsInline
           preload="metadata"
-          poster="/images/hero-poster.png"
-          className="absolute inset-0 w-full h-full object-cover"
-          controls={false}
+          poster={POSTER}
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
         >
           <source src="/videos/gutour_background.mp4" type="video/mp4" />
-          <source src="/videos/gutour_background.webm" type="video/webm" />
         </video>
       )}
 
-      {/* Overlay escuro */}
-      <div className="absolute inset-0 bg-black/40" />
+      <div aria-hidden className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <div className="mb-6 flex justify-center">
-          <Image
-            src="/logo/logobranca.png"
-            alt="GUTOUR"
-            width={400}
-            height={120}
-            className="w-auto h-24 md:h-32"
-            priority
-          />
-        </div>
-        <h2 className="text-2xl md:text-4xl font-semibold text-white mb-4">Viagens premium de moto pela Europa</h2>
-        <p className="text-lg md:text-xl text-white/80 mb-10">Rotas icônicas, grupos pequenos, experiências selecionadas</p>
-        <Button
-          onClick={scrollToTrips}
-          size="lg"
-          className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-6 text-lg rounded-lg"
-        >
-          Ver viagens
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        <Image
+          src="/logo/logobranca.png"
+          alt="GUTOUR"
+          width={581}
+          height={363}
+          className="mx-auto mb-6 h-24 w-auto md:h-32"
+          priority
+        />
+        <h1 className="mb-4 text-2xl font-semibold text-white md:text-4xl">Viagens premium de moto pela Europa</h1>
+        <p className="mb-10 text-lg text-white/80 md:text-xl">Rotas icônicas, grupos pequenos, experiências selecionadas</p>
+        <Button asChild size="lg" className="rounded-lg px-10 py-6 text-lg">
+          <a href="#trips">Ver viagens</a>
         </Button>
       </div>
     </section>

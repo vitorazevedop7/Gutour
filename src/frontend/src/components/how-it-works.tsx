@@ -25,10 +25,10 @@ export function HowItWorks() {
         <h2 className="text-4xl md:text-5xl font-bold text-foreground text-center mb-16">Como funciona</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
-          {features.map((feature, index) => (
-            <div key={index} className="text-center">
+          {features.map((feature) => (
+            <div key={feature.title} className="text-center">
               <div className="w-20 h-20 mx-auto mb-6 rounded-full border-2 border-primary/50 bg-primary/10 flex items-center justify-center">
-                <feature.icon className="w-8 h-8 text-primary" />
+                <feature.icon aria-hidden className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-xl font-bold text-foreground mb-3">{feature.title}</h3>
               <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
